@@ -1,0 +1,15 @@
+# Security: prevent access to parent-level config and cron if misconfigured
+RedirectMatch 403 ^/(config\.php|schema\.sql)$
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options nosniff
+  Header set X-Frame-Options SAMEORIGIN
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy no-referrer-when-downgrade
+</IfModule>
+
+# Allow PDF and iframes from own site and known sources
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self' https: data:; frame-ancestors 'self'; frame-src 'self' https:; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https:; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'"
+</IfModule>
